@@ -1,0 +1,100 @@
+{
+  "name": "denied-live",
+  "displayName": "denied.live",
+  "description": "Visually hide environment variable values in .env files with toggle visibility buttons",
+  "version": "0.0.2",
+  "publisher": "023ashutosh",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/023ashutosh/denied-live"
+  },
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "denied-live.toggle",
+        "title": "Denied: Toggle Variable Visibility"
+      },
+      {
+        "command": "denied-live.hideAll",
+        "title": "Denied: Hide All Variables"
+      },
+      {
+        "command": "denied-live.showAll",
+        "title": "Show All Variables",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "denied-live.toggleAll",
+        "title": "Toggle All Variables",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "denied-live.copyValue",
+        "title": "Denied: Copy Variable Value"
+      },
+      {
+        "command": "denied-live.copyKeyValue",
+        "title": "Denied: Copy Key=Value Pair"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "denied-live.toggleAll",
+          "when": "resourceFilename == .env || resourceFilename =~ /\\.env\\./",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Denied.live",
+      "properties": {
+        "deniedLive.hideStyle": {
+          "type": "string",
+          "enum": [
+            "dots",
+            "stars",
+            "text"
+          ],
+          "default": "dots",
+          "description": "Style to use when hiding env values"
+        },
+        "deniedLive.autoHide": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically hide env values when opening files"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.93.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.36.0",
+    "typescript": "^5.9.3"
+  }
+}
